@@ -1,0 +1,38 @@
+<?php 
+// ============================================
+// HAPUS KATEGORI
+// Menghapus data kategori berdasarkan ID yang
+// dikirim. Dilengkapi proteksi agar kategori
+// yang sedang dipakai barang tidak bisa dihapus.
+// ============================================
+
+require_once __DIR__ . '/../config/koneksi.php'; // Koneksi database
+
+// Ambil ID dari URL (?id=...), default null jika tidak ada
+$id = $_GET['id'] ?? null;
+// Bersihkan ID agar aman dari SQL injection
+$id = mysqli_real_escape_string($koneksi, $id);
+
+// Cegah error foreign key: cek apakah kategori masih dipakai di tabel barang
+$cek = mysqli_query($koneksi, "SELECT COUNT(*) AS jml FROM barang WHERE id_kategori='$id'");
+$row = mysqli_fetch_assoc($cek);
+$jml = (int)($row['jml'] ?? 0); // Jumlah barang yang memakai kategori ini
+
+// Jika masih ada barang yang memakai kategori -> tolak hapus
+if ($jml > 0) {
+    echo "<script>alert('Gagal menghapus: kategori masih terikat dengan data barang. Hapus/ubah barang yang memakai kategori ini terlebih dahulu.'); window.location='index.php';</script>";
+    exit;
+}
+
+// Jalankan query DELETE untuk menghapus kategori
+$hapus = mysqli_query($koneksi, "DELETE FROM kategori WHERE id_kategori='$id'");
+
+// Jika berhasil dihapus, kembali ke halaman index
+if ($hapus) {
+    header("Location: index.php");
+    exit;
+}
+
+// Jika gagal, tampilkan pesan error
+echo "<script>alert('Gagal menghapus data kategori.'); window.location='index.php';</script>";
+?>

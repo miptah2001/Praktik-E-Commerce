@@ -1,0 +1,41 @@
+/* Animasi untuk semua tabel di halaman laporan (biar berasa "bergerak/keyprime") */
+
+@keyframes rowFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0 rgba(25,135,84,0); }
+  50% { box-shadow: 0 0 18px rgba(25,135,84,0.25); }
+  100% { box-shadow: 0 0 0 rgba(25,135,84,0); }
+}
+
+/* Apply ke semua tabel laporan */
+.laporan-table {
+  animation: glowPulse 2.8s ease-in-out infinite;
+}
+
+/* Baris tabel ikut bergerak pelan */
+.laporan-table tbody tr {
+  animation: rowFloat 4.5s ease-in-out infinite;
+}
+
+/* Stagger tiap baris biar tidak serempak */
+.laporan-table tbody tr:nth-child(1) { animation-delay: 0s; }
+.laporan-table tbody tr:nth-child(2) { animation-delay: 0.1s; }
+.laporan-table tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.laporan-table tbody tr:nth-child(4) { animation-delay: 0.3s; }
+.laporan-table tbody tr:nth-child(5) { animation-delay: 0.4s; }
+.laporan-table tbody tr:nth-child(6) { animation-delay: 0.5s; }
+.laporan-table tbody tr:nth-child(7) { animation-delay: 0.6s; }
+.laporan-table tbody tr:nth-child(8) { animation-delay: 0.7s; }
+.laporan-table tbody tr:nth-child(9) { animation-delay: 0.8s; }
+.laporan-table tbody tr:nth-child(10){ animation-delay: 0.9s; }
+
+/* Supaya tidak berlebihan: stop animasi saat hover agar user bisa baca jelas */
+.laporan-table tbody tr:hover {
+  animation-play-state: paused;
+}
+

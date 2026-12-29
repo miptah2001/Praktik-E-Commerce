@@ -1,0 +1,54 @@
+/* Animasi sederhana untuk dashboard supaya lebih menarik */
+
+@keyframes floaty {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes shine {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* kartu statistik */
+.dashboard-stat {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+/* elemen statistik: gerak halus */
+.dashboard-anim .p-3 {
+  animation: floaty 4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* variasi delay biar tidak serempak */
+.dashboard-anim .col-md-2.5:nth-child(1) .p-3 { animation-delay: 0s; }
+.dashboard-anim .col-md-2.5:nth-child(2) .p-3 { animation-delay: 0.4s; }
+.dashboard-anim .col-md-2.5:nth-child(3) .p-3 { animation-delay: 0.8s; }
+.dashboard-anim .col-md-2.5:nth-child(4) .p-3 { animation-delay: 1.2s; }
+
+/* grafik card juga ikut animasi */
+.dashboard-card {
+  animation: floaty 4.5s ease-in-out infinite;
+}
+
+
+/* kartu grafik */
+.dashboard-card {
+  border: 1px solid rgba(0,0,0,0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13,110,253,0.12) !important;
+}
+
+/* header card (gradient subtle) */
+.dashboard-card .card-header {
+  background: linear-gradient(90deg, rgba(13,110,253,0.08), rgba(25,135,84,0.06), rgba(13,110,253,0.08));
+  background-size: 200% 200%;
+  animation: shine 3.5s ease-in-out infinite;
+}
+
